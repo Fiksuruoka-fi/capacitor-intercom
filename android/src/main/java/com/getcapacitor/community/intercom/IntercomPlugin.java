@@ -51,13 +51,11 @@ public class IntercomPlugin extends Plugin implements UnreadConversationCountLis
     @Override
     public void handleOnStart() {
         super.handleOnStart();
-        bridge
-            .getActivity()
-            .runOnUiThread(() -> {
-                try {
-                    setupIntercom();
-                } catch (Exception ignored) {}
-            });
+        bridge.getActivity().runOnUiThread(() -> {
+            try {
+                setupIntercom();
+            } catch (Exception ignored) {}
+        });
     }
 
     @PluginMethod
@@ -75,18 +73,16 @@ public class IntercomPlugin extends Plugin implements UnreadConversationCountLis
             return;
         }
 
-        bridge
-            .getActivity()
-            .runOnUiThread(() -> {
-                try {
-                    appId = resolvedAppId;
-                    apiKey = resolvedApiKey;
-                    setupIntercom();
-                    call.resolve();
-                } catch (Exception e) {
-                    call.reject(e.getMessage());
-                }
-            });
+        bridge.getActivity().runOnUiThread(() -> {
+            try {
+                appId = resolvedAppId;
+                apiKey = resolvedApiKey;
+                setupIntercom();
+                call.resolve();
+            } catch (Exception e) {
+                call.reject(e.getMessage());
+            }
+        });
     }
 
     @PluginMethod
@@ -104,19 +100,19 @@ public class IntercomPlugin extends Plugin implements UnreadConversationCountLis
             registration = registration.withUserId(userId);
         }
         Intercom.client().loginIdentifiedUser(
-                registration,
-                new IntercomStatusCallback() {
-                    @Override
-                    public void onSuccess() {
-                        call.resolve();
-                    }
-
-                    @Override
-                    public void onFailure(@NonNull IntercomError intercomError) {
-                        call.reject("Error logging in: " + intercomError.getErrorMessage());
-                    }
+            registration,
+            new IntercomStatusCallback() {
+                @Override
+                public void onSuccess() {
+                    call.resolve();
                 }
-            );
+
+                @Override
+                public void onFailure(@NonNull IntercomError intercomError) {
+                    call.reject("Error logging in: " + intercomError.getErrorMessage());
+                }
+            }
+        );
     }
 
     @PluginMethod
@@ -134,54 +130,54 @@ public class IntercomPlugin extends Plugin implements UnreadConversationCountLis
         }
 
         Intercom.client().loginIdentifiedUser(
-                registration,
-                new IntercomStatusCallback() {
-                    @Override
-                    public void onSuccess() {
-                        call.resolve();
-                    }
-
-                    @Override
-                    public void onFailure(@NonNull IntercomError intercomError) {
-                        call.reject("Error logging in: " + intercomError.getErrorMessage());
-                    }
+            registration,
+            new IntercomStatusCallback() {
+                @Override
+                public void onSuccess() {
+                    call.resolve();
                 }
-            );
+
+                @Override
+                public void onFailure(@NonNull IntercomError intercomError) {
+                    call.reject("Error logging in: " + intercomError.getErrorMessage());
+                }
+            }
+        );
     }
 
     @PluginMethod
     @Deprecated
     public void registerUnidentifiedUser(PluginCall call) {
         Intercom.client().loginUnidentifiedUser(
-                new IntercomStatusCallback() {
-                    @Override
-                    public void onSuccess() {
-                        call.resolve();
-                    }
-
-                    @Override
-                    public void onFailure(@NonNull IntercomError intercomError) {
-                        call.reject("Error logging in unidentified user: " + intercomError.getErrorMessage());
-                    }
+            new IntercomStatusCallback() {
+                @Override
+                public void onSuccess() {
+                    call.resolve();
                 }
-            );
+
+                @Override
+                public void onFailure(@NonNull IntercomError intercomError) {
+                    call.reject("Error logging in unidentified user: " + intercomError.getErrorMessage());
+                }
+            }
+        );
     }
 
     @PluginMethod
     public void loginUnidentifiedUser(PluginCall call) {
         Intercom.client().loginUnidentifiedUser(
-                new IntercomStatusCallback() {
-                    @Override
-                    public void onSuccess() {
-                        call.resolve();
-                    }
-
-                    @Override
-                    public void onFailure(@NonNull IntercomError intercomError) {
-                        call.reject("Error logging in unidentified user: " + intercomError.getErrorMessage());
-                    }
+            new IntercomStatusCallback() {
+                @Override
+                public void onSuccess() {
+                    call.resolve();
                 }
-            );
+
+                @Override
+                public void onFailure(@NonNull IntercomError intercomError) {
+                    call.reject("Error logging in unidentified user: " + intercomError.getErrorMessage());
+                }
+            }
+        );
     }
 
     @PluginMethod
@@ -234,19 +230,19 @@ public class IntercomPlugin extends Plugin implements UnreadConversationCountLis
         }
 
         Intercom.client().updateUser(
-                builder.build(),
-                new IntercomStatusCallback() {
-                    @Override
-                    public void onSuccess() {
-                        call.resolve();
-                    }
-
-                    @Override
-                    public void onFailure(@NonNull IntercomError intercomError) {
-                        call.reject("Error updating user: " + intercomError.getErrorMessage());
-                    }
+            builder.build(),
+            new IntercomStatusCallback() {
+                @Override
+                public void onSuccess() {
+                    call.resolve();
                 }
-            );
+
+                @Override
+                public void onFailure(@NonNull IntercomError intercomError) {
+                    call.reject("Error updating user: " + intercomError.getErrorMessage());
+                }
+            }
+        );
     }
 
     @PluginMethod
@@ -412,38 +408,36 @@ public class IntercomPlugin extends Plugin implements UnreadConversationCountLis
 
     @PluginMethod
     public void fetchLoggedInUserAttributes(PluginCall call) {
-        bridge
-            .getActivity()
-            .runOnUiThread(() -> {
-                Registration registration = Intercom.client().fetchLoggedInUserAttributes();
-                if (registration == null) {
-                    call.resolve();
-                    return;
-                }
+        bridge.getActivity().runOnUiThread(() -> {
+            Registration registration = Intercom.client().fetchLoggedInUserAttributes();
+            if (registration == null) {
+                call.resolve();
+                return;
+            }
 
-                JSObject ret = new JSObject();
-                if (registration.getUserId() != null) ret.put("userId", registration.getUserId());
-                if (registration.getEmail() != null) ret.put("email", registration.getEmail());
+            JSObject ret = new JSObject();
+            if (registration.getUserId() != null) ret.put("userId", registration.getUserId());
+            if (registration.getEmail() != null) ret.put("email", registration.getEmail());
 
-                UserAttributes attributes = registration.getAttributes();
-                if (attributes != null && !attributes.isEmpty()) {
-                    Map<String, Object> attributeMap = attributes.toMap();
+            UserAttributes attributes = registration.getAttributes();
+            if (attributes != null && !attributes.isEmpty()) {
+                Map<String, Object> attributeMap = attributes.toMap();
 
-                    Object name = attributeMap.get("name");
-                    if (name instanceof String) ret.put("name", name);
+                Object name = attributeMap.get("name");
+                if (name instanceof String) ret.put("name", name);
 
-                    Object phone = attributeMap.get("phone");
-                    if (phone instanceof String) ret.put("phone", phone);
+                Object phone = attributeMap.get("phone");
+                if (phone instanceof String) ret.put("phone", phone);
 
-                    Object languageOverride = attributeMap.get("language_override");
-                    if (languageOverride instanceof String) ret.put("languageOverride", languageOverride);
+                Object languageOverride = attributeMap.get("language_override");
+                if (languageOverride instanceof String) ret.put("languageOverride", languageOverride);
 
-                    Object customAttributes = attributeMap.get("custom_attributes");
-                    if (customAttributes instanceof Map) ret.put("customAttributes", customAttributes);
-                }
+                Object customAttributes = attributeMap.get("custom_attributes");
+                if (customAttributes instanceof Map) ret.put("customAttributes", customAttributes);
+            }
 
-                call.resolve(ret);
-            });
+            call.resolve(ret);
+        });
     }
 
     @PluginMethod
@@ -552,16 +546,14 @@ public class IntercomPlugin extends Plugin implements UnreadConversationCountLis
             return;
         }
 
-        bridge
-            .getActivity()
-            .runOnUiThread(() -> {
-                try {
-                    action.run();
-                    call.resolve();
-                } catch (Exception e) {
-                    call.reject(e.getMessage());
-                }
-            });
+        bridge.getActivity().runOnUiThread(() -> {
+            try {
+                action.run();
+                call.resolve();
+            } catch (Exception e) {
+                call.reject(e.getMessage());
+            }
+        });
     }
 
     private Company constructCompany(JSObject company) throws JSONException {

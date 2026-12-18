@@ -13,12 +13,12 @@
     "contributors:add": "all-contributors add",
     "contributors:gen": "all-contributors generate",
     "docgen": "docgen --api IntercomPlugin --output-readme README.md --output-json dist/docs.json",
-    "eslint": "eslint . --ext ts",
+    "eslint": "eslint src",
     "fmt": "npm run eslint -- --fix && npm run prettier -- --write && npm run swiftlint -- autocorrect --format",
     "lint": "npm run eslint && npm run prettier -- --check && npm run swiftlint -- lint",
     "prepublishOnly": "npm run build",
     "prettier": "prettier \"**/*.{css,html,ts,js,java}\" --plugin=prettier-plugin-java",
-    "prepare": "husky install",
+    "prepare": "husky",
     "swiftlint": "node-swiftlint",
     "verify": "npm run verify:ios && npm run verify:android && npm run verify:web",
     "verify:android": "cd android && ./gradlew clean build test && cd ..",
@@ -35,34 +35,29 @@
     "@capacitor/core": ">=8.0.0"
   },
   "dependencies": {
-    "@intercom/messenger-js-sdk": "^0.0.18"
+    "@intercom/messenger-js-sdk": "^0.0.20"
   },
   "devDependencies": {
-    "@capacitor/android": "^8.0.0",
-    "@capacitor/cli": "^8.0.0",
-    "@capacitor/core": "^8.0.0",
+    "@all-contributors/cli": "^7.2.1",
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
     "@capacitor/docgen": "^0.3.1",
-    "@capacitor/ios": "^8.0.0",
-    "@commitlint/cli": "^17.6.1",
-    "@commitlint/config-conventional": "^17.6.1",
-    "@ionic/eslint-config": "^0.4.0",
+    "@capacitor/ios": "^8.7.1",
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@ionic/eslint-config": "^0.5.0",
     "@ionic/prettier-config": "^4.0.0",
     "@ionic/swiftlint-config": "^2.0.0",
-    "@types/node": "^18.16.0",
-    "all-contributors-cli": "^6.20.0",
-    "eslint": "^8.57.0",
-    "husky": "^8.0.0",
-    "prettier": "^3.4.2",
-    "prettier-plugin-java": "^2.6.6",
-    "rimraf": "^6.0.1",
-    "rollup": "^4.30.1",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "husky": "^9.1.7",
+    "prettier": "^3.10.3",
+    "prettier-plugin-java": "^2.12.0",
+    "rimraf": "^6.1.5",
+    "rollup": "^5.0.3",
     "swiftlint": "^2.0.0",
-    "typescript": "^5.5.4"
-  },
-  "husky": {
-    "hooks": {
-      "commit-msg": "commitlint -E HUSKY_GIT_PARAMS"
-    }
+    "typescript": "~6.0.3"
   },
   "unpkg": "dist/plugin.js",
   "files": [

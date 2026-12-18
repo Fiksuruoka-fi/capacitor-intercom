@@ -5,10 +5,11 @@
     "esModuleInterop": true,
     "lib": [
       "dom",
-      "es2017"
+      "es2019"
     ],
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
+    "rootDir": "src",
     "noFallthroughCasesInSwitch": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,

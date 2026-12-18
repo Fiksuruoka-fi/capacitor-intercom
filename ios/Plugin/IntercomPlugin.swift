@@ -42,7 +42,7 @@ public class IntercomPlugin: CAPPlugin, CAPBridgedPlugin {
     var appId = ""
     var apiKey = ""
 
-    public override func load() {
+    override public func load() {
         appId = getConfig().getString("iosAppId") ?? ""
         apiKey = getConfig().getString("iosApiKey") ?? ""
 

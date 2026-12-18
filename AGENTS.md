@@ -46,9 +46,9 @@ npm run lint
 
 This runs ESLint, Prettier, and SwiftLint in sequence. All three must pass with zero violations.
 
-- **ESLint** — The root script is `eslint . --ext ts`, so in practice it checks TypeScript in `src/`. Config: `.eslintrc` (extends `@ionic/eslint-config`). Ignored: `android/`, `dist/`, `ios/`, `node_modules/`, `example/` (see `.eslintignore`). It does **not** lint the Vue example app; run `npm --prefix example-app run lint` separately when editing `example-app/`.
+- **ESLint** — The root script runs `eslint src` with `eslint.config.cjs` and the Ionic recommended flat config. It does **not** lint the Vue example app; run `npm --prefix example-app run lint` separately when editing `example-app/`.
 - **Prettier** — TS, JS, Java, CSS, HTML files. Config: `.prettierrc.js` (extends `@ionic/prettier-config`). Ignored: `ios/`, `android/*` (except `android/src/`), `CHANGELOG.md` (see `.prettierignore`). The `prettier-plugin-java` plugin formats Android Java files.
-- **SwiftLint** — Swift files in `ios/`. Config: `.swiftlint.yml` (extends `@ionic/swiftlint-config`). **Key limits**: file length ≤ 400 lines, type body ≤ 250 lines, function body ≤ 50 lines, cyclomatic complexity ≤ 10, identifier names 3–40 chars, no trailing commas in collections. SwiftLint autocorrect (`npm run swiftlint -- autocorrect`) does NOT fix structural violations — it only handles whitespace.
+- **SwiftLint** — Swift files in `ios/`. Config: `swiftlint.config.js` (extends `@ionic/swiftlint-config`). **Key limits**: file length ≤ 400 lines, type body ≤ 250 lines, function body ≤ 50 lines, cyclomatic complexity ≤ 10, identifier names 3–40 chars, no trailing commas in collections. SwiftLint autocorrect (`npm run swiftlint -- autocorrect`) does NOT fix structural violations — it only handles whitespace.
 
 **Common SwiftLint traps:**
 - `type_body_length`: Split large classes into extensions across separate files (e.g. `IntercomPlugin.swift` + `IntercomPlugin+Extensions.swift`). Extensions in separate files reduce the main class body count.
@@ -152,10 +152,10 @@ Update `src/definitions.ts` JSDoc and run `npm run docgen` (or `npm run build`).
 
 | Platform | SDK | Version constraint | Where defined |
 |---|---|---|---|
-| iOS (CocoaPods) | Intercom iOS SDK | `~> 19.0` | `FoodelloIntercom.podspec` |
-| iOS (SPM) | intercom-ios-sp | `from: "19.0.0"` | `Package.swift` |
-| Android | intercom-sdk | `18.0.0` (overridable) | `android/build.gradle` → `intercomSdkVersion` |
-| Web | @intercom/messenger-js-sdk | `^0.0.18` | `package.json` → `dependencies` |
+| iOS (CocoaPods) | Intercom iOS SDK | `~> 19.13` | `FoodelloIntercom.podspec` |
+| iOS (SPM) | intercom-ios-sp | `from: "19.13.0"` | `Package.swift` |
+| Android | intercom-sdk | `19.1.1` (overridable) | `android/build.gradle` → `intercomSdkVersion` |
+| Web | @intercom/messenger-js-sdk | `^0.0.20` | `package.json` → `dependencies` |
 | Capacitor | @capacitor/core | `>=8.0.0` | `package.json` → `peerDependencies` |
 
 When bumping SDK versions, update **all** relevant locations. For iOS, that means both the podspec AND `Package.swift`.
