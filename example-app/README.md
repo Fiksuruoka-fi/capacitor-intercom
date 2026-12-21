@@ -8,6 +8,8 @@ Covers every method group in the plugin API: configuration, authentication (incl
 
 ```bash
 # From this directory
+npm --prefix .. ci
+npm --prefix .. run build
 npm install
 
 # Start web dev server

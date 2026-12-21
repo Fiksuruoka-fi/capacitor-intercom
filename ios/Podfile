@@ -9,10 +9,10 @@ end
 
 target 'Plugin' do
   capacitor_pods
-  pod 'Intercom'
+  pod 'Intercom', '~> 19.13'
 end
 
 target 'PluginTests' do
   capacitor_pods
-  pod 'Intercom'
+  pod 'Intercom', '~> 19.13'
 end

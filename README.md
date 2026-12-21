@@ -19,7 +19,7 @@
 
 ## Notice 🚀
 
-This version is for Capacitor > v8. If you are looking for plugin for another Capacitor versions use:
+Use the plugin major that matches your Capacitor major.
 
 - `@foodello/intercom@^4.2.2` for v4
 - `@foodello/intercom@^5.0.0` for v5
@@ -48,9 +48,9 @@ Original work based on the [`@capacitor-community/intercom`](https://github.com/
 
 | Platform | SDK | Version |
 | -------- | --- | ------- |
-| iOS | [Intercom iOS SDK](https://github.com/intercom/intercom-ios) | `~> 17.0` |
-| Android | [Intercom Android SDK](https://github.com/intercom/intercom-android) | `17.x` |
-| Web | [`@intercom/messenger-js-sdk`](https://www.npmjs.com/package/@intercom/messenger-js-sdk) | `^0.0.18` |
+| iOS | [Intercom iOS SDK](https://github.com/intercom/intercom-ios) | `~> 19.13` |
+| Android | [Intercom Android SDK](https://github.com/intercom/intercom-android) | `19.1.1` |
+| Web | [`@intercom/messenger-js-sdk`](https://www.npmjs.com/package/@intercom/messenger-js-sdk) | `^0.0.20` |
 
 ### Platform support matrix
 

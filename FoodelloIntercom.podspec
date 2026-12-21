@@ -13,6 +13,6 @@ Pod::Spec.new do |s|
   s.source_files = 'ios/Plugin/**/*.swift'
   s.ios.deployment_target = '15.0'
   s.dependency 'Capacitor'
-  s.dependency 'Intercom', '~> 19.0'
+  s.dependency 'Intercom', '~> 19.13'
   s.swift_version = '5.9'
 end

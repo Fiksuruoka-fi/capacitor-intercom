@@ -1,15 +1,22 @@
 import XCTest
+#if SWIFT_PACKAGE
+@testable import IntercomPlugin
+#else
 @testable import Plugin
+#endif
 
-class IntercomTests: XCTestCase {
-    func testEcho() {
-        // This is an example of a functional test case for a plugin.
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
+final class IntercomTests: XCTestCase {
+    func testCompanyMapping() throws {
+        let plugin = IntercomPlugin()
+        XCTAssertNil(plugin.constructCompany(nil))
 
-        let implementation = Intercom()
-        let value = "Hello, World!"
-        let result = implementation.echo(value)
-
-        XCTAssertEqual(value, result)
+        let company = try XCTUnwrap(plugin.constructCompany([
+            "companyId": "example",
+            "name": "Example Company",
+            "createdAt": 1_700_000_000.0
+        ]))
+        XCTAssertEqual(company.companyId, "example")
+        XCTAssertEqual(company.name, "Example Company")
+        XCTAssertEqual(company.createdAt, Date(timeIntervalSince1970: 1_700_000_000))
     }
 }
