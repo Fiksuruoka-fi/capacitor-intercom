@@ -46,7 +46,7 @@ npm run lint
 
 This runs ESLint, Prettier, and SwiftLint in sequence. All three must pass with zero violations.
 
-- **ESLint** — The root script runs `eslint src` with `eslint.config.cjs` and the Ionic recommended flat config. It does **not** lint the Vue example app; run `npm --prefix example-app run lint` separately when editing `example-app/`.
+- **ESLint** — The root script uses `--config eslint.config.cjs` to apply the Ionic TypeScript rules to `src/` and `example-app/capacitor.config.ts`. ESLint 10 would otherwise pick the example's Vue config for that file. Run `npm --prefix example-app run lint` separately for the Vue app and its tests.
 - **Prettier** — TS, JS, Java, CSS, HTML files. Config: `.prettierrc.js` (extends `@ionic/prettier-config`). Ignored: `ios/`, `android/*` (except `android/src/`), `CHANGELOG.md` (see `.prettierignore`). The `prettier-plugin-java` plugin formats Android Java files.
 - **SwiftLint** — Swift files in `ios/`. Config: `swiftlint.config.js` (extends `@ionic/swiftlint-config`). **Key limits**: file length ≤ 400 lines, type body ≤ 250 lines, function body ≤ 50 lines, cyclomatic complexity ≤ 10, identifier names 3–40 chars, no trailing commas in collections. SwiftLint autocorrect (`npm run swiftlint -- autocorrect`) does NOT fix structural violations — it only handles whitespace.
 
