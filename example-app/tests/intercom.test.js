@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { IntercomWeb } from '../../dist/esm/web.js';
+import { IntercomWeb } from '@foodello/intercom/dist/esm/web.js';
 
 describe('Intercom web authentication', () => {
   afterEach(() => {
