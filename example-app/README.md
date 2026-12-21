@@ -57,5 +57,4 @@ Three methods added in `@foodello/intercom` v8 are marked with ★:
 
 ## Notes
 
-- The plugin itself is referenced via `file:..` — changes to the plugin source are reflected after `npm run build` in the root, then `npm install` here.
 - `dist/` is gitignored — run `npm run build` to regenerate.

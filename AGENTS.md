@@ -24,7 +24,14 @@ npm run watch          # TypeScript watch mode
 
 ### Example app (`example-app/`) UI harness
 
-The example installs a copy of the plugin so Capacitor 9 sync cannot rewrite the repository's `Package.swift`. Run `npm run build` at the root and `npm --prefix example-app ci` after plugin changes, then `npm --prefix example-app run sync` before native builds.
+The example installs a copy of the plugin so Capacitor 9 sync cannot rewrite the repository's `Package.swift`. After plugin changes, refresh the copy and build the example before syncing native projects.
+
+```bash
+npm run build
+npm --prefix example-app ci
+npm --prefix example-app run build
+npm --prefix example-app run sync
+```
 
 Run these when you edit anything under `example-app/`:
 
