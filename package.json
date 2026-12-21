@@ -13,7 +13,7 @@
     "contributors:add": "all-contributors add",
     "contributors:gen": "all-contributors generate",
     "docgen": "docgen --api IntercomPlugin --output-readme README.md --output-json dist/docs.json",
-    "eslint": "eslint src",
+    "eslint": "eslint --config eslint.config.cjs src example-app/capacitor.config.ts",
     "fmt": "npm run eslint -- --fix && npm run prettier -- --write && npm run swiftlint -- autocorrect --format",
     "lint": "npm run eslint && npm run prettier -- --check && npm run swiftlint -- lint",
     "prepublishOnly": "npm run build",
