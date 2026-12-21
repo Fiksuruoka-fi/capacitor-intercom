@@ -18,10 +18,10 @@
     "test:web": "vite build && vite dev"
   },
   "dependencies": {
-    "@capacitor/android": "^8.7.1",
-    "@capacitor/cli": "^8.7.1",
-    "@capacitor/core": "^8.7.1",
-    "@capacitor/ios": "^8.7.1",
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0",
     "@foodello/intercom": "file:..",
     "vue": "^3.5.48"
   },

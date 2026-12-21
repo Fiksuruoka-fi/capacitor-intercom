@@ -26,6 +26,9 @@ Use the plugin major that matches your Capacitor major.
 - `@foodello/intercom@^6.0.0` for v6
 - `@foodello/intercom@^7.0.0` for v7
 - `@foodello/intercom@^8.0.0` for v8
+- `@foodello/intercom@^9.0.0` for v9
+
+Capacitor 9 requires Node.js 24+, Xcode 27+, iOS 16+ and Android API 26+ (compile SDK 37). Follow the [Capacitor 9 migration guide](https://capacitorjs.com/docs/updating/9-0) and run `npx cap sync` after upgrading.
 
 Original work based on the [`@capacitor-community/intercom`](https://github.com/capacitor-community/intercom). So, we want to thank and acknowledge all the contributors and authors of their hard work in [`@capacitor-community/intercom`](https://github.com/capacitor-community/intercom). We needed unified API with all Capacitor.js supported platforms (Android, iOS, and Web), so we decided to serve the these capabilities with this seperate Capacitor.js plugin.
 
@@ -42,7 +45,7 @@ Original work based on the [`@capacitor-community/intercom`](https://github.com/
 - **User management** — update user attributes, custom attributes, and company data
 - **Unread conversations** — listen for real-time unread count changes across all platforms
 - **Messenger lifecycle events** — listen for show, hide, new conversation, and email-supplied events
-- **Capacitor 4, 5, 6, 7, and 8** — maintained across major Capacitor versions
+- **Capacitor 4, 5, 6, 7, 8, and 9** — maintained across major Capacitor versions
 
 ### Intercom SDK versions
 

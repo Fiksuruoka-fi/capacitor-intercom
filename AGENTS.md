@@ -24,6 +24,8 @@ npm run watch          # TypeScript watch mode
 
 ### Example app (`example-app/`) UI harness
 
+The example installs a copy of the plugin so Capacitor 9 sync cannot rewrite the repository's `Package.swift`. Run `npm run build` at the root and `npm --prefix example-app ci` after plugin changes, then `npm --prefix example-app run sync` before native builds.
+
 Run these when you edit anything under `example-app/`:
 
 ```bash
@@ -76,10 +78,10 @@ npm run verify:ios
 This runs `cd ios && pod install && xcodebuild -workspace Plugin.xcworkspace -scheme Plugin -destination generic/platform=iOS`.
 
 **Deployment target alignment is critical.** Four places must agree on the minimum iOS version:
-1. `ios/Podfile` — `platform :ios, '15.0'`
-2. `ios/Plugin.xcodeproj/project.pbxproj` — `IPHONEOS_DEPLOYMENT_TARGET = 15.0` (4 occurrences: Debug/Release × Plugin/PluginTests)
-3. `FoodelloIntercom.podspec` — `s.ios.deployment_target = '15.0'`
-4. `Package.swift` — `platforms: [.iOS(.v15)]`
+1. `ios/Podfile` — `platform :ios, '16.0'`
+2. `ios/Plugin.xcodeproj/project.pbxproj` — `IPHONEOS_DEPLOYMENT_TARGET = 16.0` (4 occurrences: Debug/Release × Plugin/PluginTests)
+3. `FoodelloIntercom.podspec` — `s.ios.deployment_target = '16.0'`
+4. `Package.swift` — `platforms: [.iOS(.v16)]`
 
 If any of these disagree, `xcodebuild` will fail with: _"compiling for iOS X.0, but module 'Capacitor' has a minimum deployment target of iOS Y.0"_.
 
@@ -156,7 +158,7 @@ Update `src/definitions.ts` JSDoc and run `npm run docgen` (or `npm run build`).
 | iOS (SPM) | intercom-ios-sp | `from: "19.13.0"` | `Package.swift` |
 | Android | intercom-sdk | `19.1.1` (overridable) | `android/build.gradle` → `intercomSdkVersion` |
 | Web | @intercom/messenger-js-sdk | `^0.0.20` | `package.json` → `dependencies` |
-| Capacitor | @capacitor/core | `>=8.0.0` | `package.json` → `peerDependencies` |
+| Capacitor | @capacitor/core | `>=9.0.0` | `package.json` → `peerDependencies` |
 
 When bumping SDK versions, update **all** relevant locations. For iOS, that means both the podspec AND `Package.swift`.
 
@@ -324,7 +326,7 @@ If you changed both plugin code and the example app, run both the example-app co
 
 ## Versioning
 
-Plugin major version tracks Capacitor major version (plugin v8 = Capacitor 8). **Breaking changes ship only with a new Capacitor major version.** All other changes must be backward compatible.
+Plugin major version tracks Capacitor major version (plugin v9 = Capacitor 9). **Breaking changes ship only with a new Capacitor major version.** All other changes must be backward compatible.
 
 ## Changelog
 
